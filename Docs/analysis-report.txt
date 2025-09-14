@@ -1,0 +1,71 @@
+Analysis Report - Java Syntax Handson
+A. Sintax dan Penamaan
+    1. a.public class syntaxchecker {
+       seharusnya huruf S dan C jadi huruf besar karena nama dari file kita menggunakan awalan huruf besar
+       b.int 2number = 10;
+       number tidak boleh diawali angka, perbaikannya jadi int number = 10;
+       c.String first name = "Budi";
+       nama dari variabel seharusnya tidak boleh spasi, jadi perbaikannya String firstname = "Budi";
+
+    2. Naming Convention
+       saya memilih variabel namaLengkapMahasiswa, IpkSemesterLalu, jumlahSksDiambil. semua variabel yang saya pilih tadi
+       sesuai dengan aturan camelCase yang saya ketahui yaitu ditulis dengan huruf tapi setiap kata berikutnya diawali huruf besar
+       tidak ada spasi atau simbol lain. penamaan seperti ini jelas membedakan setiap kata, serta mudah dibaca, jika ada
+       mahaiswa ti yang kesulitan membacanya, patut dipertanyakan kejelasannya.
+    3. Class Naming
+       setelah saya mencoba tadi, saya mengetahui alasan mengapa code nya tidak bisa di run, karena syntaxchecker ini tidak
+       sesuai dengan nama file yang kita buat. spesifik nya huruf besar dan huruf kecil nya. jika di nama file kita buat dengan
+       huruf besar SyntaxChecker maka di dalam code juga kita harus membuat seperti juga agar kode kita bisa di run.
+B. Tipe Data dan Casting
+    1. Pemilihan Tipe Data
+       setelah saya mencoba code nya, saya menyimpulkan jika kita menggunakan double di code kita, saat kita membagi 7 dan
+       2 maka output nya akan menunjukkan 3.5. tetapi jika kita menggunakan int dan membagi 7 dan maka outputnya hanya akan
+       menunjukkan 3. jadi double bisa menampilakn bilangan desimal sedangkan int akan membulatakan bilangan kita ke bawah
+       dan bagian desimal akan hilang.
+    2. Data Loss Experiment
+       dari code tersebut, typecastingexperiment yang mengalami data loss paling signifikan adalah saat konversi double-> float
+       ini adalah potongna code nya
+       double bigDouble = 123456789.123456789;
+       float doubleToFloat = (float) bigDouble;
+       System.out.println("\nConvert double -> float:");
+       System.out.println("double: " + bigDouble + " -> float: " + doubleToFloat);
+       ini output nya
+       Convert double -> float:
+       double: 1.2345678912345679E8 -> float: 1.23456792E8
+       perbedaannya terlihat sangat jelas sir, double mampu menyimpan dengan nilai yang sangat tinggi yaitu 123456789.123456789
+       sedangkan float hanya mampu sekitar 7 digit 1234567892.0
+    3. OverFlow Analysis
+       saat aku mencobanya, aku malah dapat output yang begini
+       error: incompatible types: possible lossy conversion from int to byte
+           byte testByte = 300;
+                           ^
+       tentu hasil nya akan begini karena byte hanya bisa menyimpan nilai dari -128 sampai 127 dan nilai 300 jauh lebih  besar
+       dari batas maksimum, karena itu hasilnya jadi error.
+    4. Practical Impact
+       kalo dibandingkan dari semua program yang aku buat, yang menurutku paling berisiko sih typecastingexperiment dan datatypelimits
+       saat kita melakukan kesalaha di konversi explisti dari tipe besar ke tipe kecil dan melebihi range tipe target
+       contoh dari kode nya langsung yaitu seperti ini
+       int largeInt = 300;
+       byte overflowByte = (byte) largeInt;
+
+       System.out.println("\nOverflow Example:");
+       System.out.println("int: " + largeInt + " -> byte: " + overflowByte);
+       outputnya
+       int: 300 -> byte: 44
+       sangat berisiko menurut saya karena saat saya berpikir hasilnya akan tetap 300, tapi byte hanya bisa menampung -128
+       sampai 127, nilai 300 di wrap around jadi 44. juga pada double -> int misalnya 123.789 -> 123. kehilangan pecahan tapi masih
+       masih masuk akal. sedangkan long -> int dengan nilai besar bisa saja berubah jadi negatif, sangat berisiko.
+C. Input/Output
+    1. Scanner Implementation
+       Di dalam program BiodataMahasiswa, ada beberapa method Scanner yang digunakan sesuai tipe datanya. Untuk input berupa
+        teks yang bisa mengandung spasi, seperti nama lengkap, NIM, dan jurusan, dipakai nextLine() karena method ini membaca
+        satu baris penuh sampai pengguna menekan enter. Untuk data angka bulat seperti umur, semester, dan tahun masuk
+        digunakan nextInt(), sebab method ini memang ditujukan untuk membaca bilangan bulat. Berbeda halnya dengan IPK yang
+        bisa bernilai desimal, sehingga diambil dengan nextDouble(). Tinggi badan juga bisa berupa pecahan, tetapi tipe datanya
+        ditentukan float, sehingga method yang dipilih adalah nextFloat(). Sementara itu, untuk status aktif mahasiswa digunakan
+        nextBoolean(), karena nilainya hanya bisa bernilai benar atau salah.
+    2. Input Validation
+       jika saya memasukkan nilai di luar rentang 0-100 saat menjalan code nya, program akan langsung menampilakn pesan error
+       yang sesuai dan berhenti. jika nilai tidak valid, maka program yang kita buat akan memanggil return, sehingga program
+       akan berhenti sebelum menghitung nilai akhir. dengan cara ini, program akan mencegah nilai yang tidak logis masuk ke
+       perhitungan, sehingga hasil akhir tetap valid dan konsisten
